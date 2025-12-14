@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#FF000000</color> <!-- Чёрный фон -->
+    <color name="primary">#FF00FF00</color>   <!-- Ярко-зелёный (акцент для кнопок) -->
+    <color name="primary_dark">#FF00CC00</color> <!-- Темнее зелёный -->
+    <color name="accent">#FF00FF00</color>    <!-- Акцент зелёный -->
+    <color name="text_primary">#FFFFFFFF</color> <!-- Белый текст -->
+    <color name="text_secondary">#FFAAAAAA</color> <!-- Серый текст -->
+</resources>
