@@ -11,6 +11,7 @@ abstract class AppDatabase : RoomDatabase() {
 data class StepEntry(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val steps: Int,
+    val calories: Float,
     val date: Long
 )
 

@@ -28,14 +28,15 @@ class InputActivity : Activity() {
                 Toast.makeText(this, "Введите количество шагов", Toast.LENGTH_SHORT).show()
             } else {
                 val steps = stepsStr.toInt()
-                val stepEntry = StepEntry(steps = steps, date = System.currentTimeMillis())
+                val cal = steps * 0.04f
+                val stepEntry = StepEntry(steps = steps, calories = cal, date = System.currentTimeMillis())
 
                 CoroutineScope(Dispatchers.IO).launch {
                     val db = Room.databaseBuilder(
                         applicationContext,
                         AppDatabase::class.java,
                         "steps_database"
-                    ).allowMainThreadQueries().build()
+                    ).fallbackToDestructiveMigration().allowMainThreadQueries().build()
                     db.stepDao().insert(stepEntry)
                 }
 

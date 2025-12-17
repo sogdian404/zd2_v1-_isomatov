@@ -9,6 +9,7 @@ class MenuActivity : Activity() {
 
     private lateinit var inputButton: ImageButton
     private lateinit var listButton: ImageButton
+    private lateinit var settingsButton: ImageButton
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -16,6 +17,7 @@ class MenuActivity : Activity() {
 
         inputButton = findViewById(R.id.input_icon)
         listButton = findViewById(R.id.list_icon)
+        settingsButton = findViewById(R.id.settings_icon)
 
         inputButton.setOnClickListener {
             startActivity(Intent(this, InputActivity::class.java))
@@ -23,6 +25,10 @@ class MenuActivity : Activity() {
 
         listButton.setOnClickListener {
             startActivity(Intent(this, ListActivity::class.java))
+        }
+
+        settingsButton.setOnClickListener {
+            startActivity(Intent(this, SettingsActivity::class.java))
         }
     }
 }

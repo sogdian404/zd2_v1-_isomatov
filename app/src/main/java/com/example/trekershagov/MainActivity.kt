@@ -24,7 +24,6 @@ class MainActivity : Activity() {
         passwordEditText = findViewById(R.id.password)
         loginButton = findViewById(R.id.login_button)
 
-        // Check if user is already logged in
         val sharedPref = getSharedPreferences("user_prefs", Context.MODE_PRIVATE)
         val userJson = sharedPref.getString("user_data", null)
         if (userJson != null) {
@@ -39,7 +38,6 @@ class MainActivity : Activity() {
             if (username.isEmpty() || password.isEmpty()) {
                 Toast.makeText(this, "Поля не должны быть пустыми", Toast.LENGTH_SHORT).show()
             } else {
-                // Save user data as JSON in SharedPreferences
                 val userData = UserData(username, password)
                 val gson = Gson()
                 val json = gson.toJson(userData)
